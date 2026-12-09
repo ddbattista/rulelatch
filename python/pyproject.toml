@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rulelatch"
+version = "0.1.0"
+description = "Experimental research prototype: signed Cedar policies checked before agent tool calls"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "ddbattista" }]
+keywords = ["cedar", "authorization", "agents", "mcp", "tool-calling"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/ddbattista/rulelatch"
+Security = "https://github.com/ddbattista/rulelatch/blob/main/SECURITY.md"
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.20,<2"]
+
+[project.scripts]
+rulelatch = "rulelatch._binary:main"
+rulelatch-gateway = "rulelatch.gateway:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rulelatch = ["_bin/rulelatch-checker", "_bin/rulelatch-checker.exe"]
+
+[tool.ruff.lint]
+# Correctness-focused rules; style is left to the formatter.
+select = ["E4", "E7", "E9", "F"]

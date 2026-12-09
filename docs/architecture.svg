@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-labelledby="title desc">
+  <title id="title">RuleLatch authorization flow</title>
+  <desc id="desc">The untrusted agent proposes a tool call. The trusted adapter snapshots the arguments and requests authorization from the Rust checker, which verifies the signed policy and schema against the pinned public key. The checker returns an allow or deny decision to the adapter. Only allow leads to execution; deny or error stops the call.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker>
+    <marker id="allow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#177245"/></marker>
+    <marker id="deny" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a83c36"/></marker>
+  </defs>
+  <rect x="1" y="1" width="898" height="328" rx="12" fill="#fff" stroke="#d7dee6"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#243044">
+    <text x="26" y="30" font-size="12" font-weight="600" letter-spacing="1.1" fill="#64748b">UNTRUSTED INPUT</text>
+    <rect x="208" y="16" width="674" height="298" rx="10" fill="#f8fafc" stroke="#a3afbf" stroke-dasharray="5 4"/>
+    <text x="226" y="36" font-size="12" font-weight="600" letter-spacing="1.1" fill="#64748b">TRUSTED HOST</text>
+    <rect x="22" y="76" width="162" height="76" rx="8" fill="#f8fafc" stroke="#a3afbf"/>
+    <text x="103" y="106" text-anchor="middle" font-size="18" font-weight="600">AI agent</text>
+    <text x="103" y="129" text-anchor="middle" font-size="13" fill="#475569">Proposes a tool call</text>
+    <path d="M184 114H270" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <rect x="274" y="70" width="214" height="88" rx="8" fill="#eaf1f8" stroke="#567799"/>
+    <text x="381" y="99" text-anchor="middle" font-size="17" font-weight="600">Guard / MCP gateway</text>
+    <text x="381" y="121" text-anchor="middle" font-size="13" fill="#475569">Snapshot arguments</text>
+    <text x="381" y="140" text-anchor="middle" font-size="13" fill="#475569">Pin verification key</text>
+    <rect x="638" y="70" width="218" height="110" rx="8" fill="#fff" stroke="#a3afbf"/>
+    <text x="747" y="95" text-anchor="middle" font-size="17" font-weight="600">Rust checker</text>
+    <text x="747" y="118" text-anchor="middle" font-size="13">Verify signature</text>
+    <text x="747" y="137" text-anchor="middle" font-size="13">Validate request</text>
+    <text x="747" y="156" text-anchor="middle" font-size="13">Evaluate Cedar policy</text>
+    <path d="M488 92H634" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text x="561" y="83" text-anchor="middle" font-size="12" fill="#475569">Request + key</text>
+    <path d="M638 139H492" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text x="563" y="130" text-anchor="middle" font-size="12" fill="#475569">Decision</text>
+    <path d="M381 158V190H317V226" fill="none" stroke="#177245" stroke-width="2" marker-end="url(#allow)"/>
+    <text x="304" y="183" text-anchor="middle" font-size="13" font-weight="600" fill="#177245">Allow</text>
+    <path d="M381 190H486V226" fill="none" stroke="#a83c36" stroke-width="2" marker-end="url(#deny)"/>
+    <text x="486" y="183" text-anchor="middle" font-size="13" font-weight="600" fill="#a83c36">Deny / error</text>
+    <rect x="238" y="230" width="158" height="58" rx="8" fill="#edf7f0" stroke="#177245"/>
+    <text x="317" y="253" text-anchor="middle" font-size="15" font-weight="600" fill="#155d37">Execute tool</text>
+    <text x="317" y="272" text-anchor="middle" font-size="12" fill="#155d37">Authorized snapshot</text>
+    <rect x="412" y="230" width="148" height="58" rx="8" fill="#fcf0ef" stroke="#a83c36"/>
+    <text x="486" y="254" text-anchor="middle" font-size="15" font-weight="600" fill="#96332e">Stop</text>
+    <text x="486" y="272" text-anchor="middle" font-size="12" fill="#96332e">No tool execution</text>
+    <rect x="638" y="230" width="218" height="58" rx="8" fill="#fff" stroke="#a3afbf"/>
+    <text x="747" y="253" text-anchor="middle" font-size="15" font-weight="600">Signed contract</text>
+    <text x="747" y="272" text-anchor="middle" font-size="12" fill="#475569">Policy + schema + signature</text>
+    <path d="M747 230V184" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  </g>
+</svg>

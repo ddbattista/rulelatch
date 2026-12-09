@@ -1,0 +1,26 @@
+[package]
+name = "rulelatch"
+version = "0.1.0"
+edition = "2024"
+# Highest rust-version declared by the locked dependency graph (cedar-policy 4.15).
+rust-version = "1.89"
+license = "Apache-2.0"
+description = "Experimental research prototype: signed Cedar policies checked before agent tool calls"
+repository = "https://github.com/ddbattista/rulelatch"
+readme = "README.md"
+keywords = ["cedar", "authorization", "agents", "ed25519", "mcp"]
+categories = ["command-line-utilities"]
+publish = false
+
+[dependencies]
+cedar-policy = "4.15.0"
+clap = { version = "4.6.10", features = ["derive"] }
+ed25519-dalek = { version = "3.0.0", features = ["rand_core", "signature"] }
+getrandom = { version = "0.4.3", features = ["sys_rng"] }
+serde = { version = "1.0.229", features = ["derive"] }
+# >= 1.0.157: RUSTSEC-2026-0649 and RUSTSEC-2026-0650.
+serde_json = "1.0.157"
+
+[[bin]]
+name = "rulelatch-checker"
+path = "src/main.rs"

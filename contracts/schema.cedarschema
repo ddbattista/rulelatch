@@ -1,0 +1,7 @@
+entity Agent;
+entity Resource;
+action "send_email" appliesTo {
+    principal: Agent,
+    resource: Resource,
+    context: { recipient: String, subject: String }
+};
